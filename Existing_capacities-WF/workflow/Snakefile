@@ -4,16 +4,20 @@ cwd = pathlib.Path().resolve()
 # Paths to the inputs
 
 # GEM datasets
-excel_solar = "Global-Solar-Power-Tracker-February-2025.xlsx"
-excel_wind = "Global-Wind-Power-Tracker-February-2025.xlsx"
-excel_nuclear = "Global-Nuclear-Power-Tracker-July-2024.xlsx"
+# excel_solar = "Global-Solar-Power-Tracker-February-2025.xlsx"
+# excel_wind = "Global-Wind-Power-Tracker-February-2025.xlsx"
+# excel_nuclear = "Global-Nuclear-Power-Tracker-July-2024.xlsx"
+excel_solar = "Global-Solar-Power-Tracker-February-2026.xlsx"
+excel_wind = "Global-Wind-Power-Tracker-February-2026.xlsx"
+excel_nuclear = "Global-Nuclear-Power-Tracker-September-2025.xlsx"
+
 
 # Shape files
-onshore_shapefile_path = "../../highRES-Europe-WF/intermediate_data/nuts2/shapes/europe_onshore.geojson"
-offshore_shapefile_path = "../../highRES-Europe-WF/intermediate_data/nuts2/shapes/europe_offshore.geojson"
+onshore_shapefile_path = "../../model_versions/highRES-Europe-WF/intermediate_data/focus/shapes/europe_onshore.geojson"
+offshore_shapefile_path = "../../model_versions/highRES-Europe-WF/intermediate_data/focus/shapes/europe_offshore.geojson"
 
 # Techno-economic file
-ods_file = "highres_technoeconomic_database.ods"
+ods_file = "highres_technoeconomic_database_uk.ods"
 
 # years for estimation
 projected_years = [2050]
@@ -23,7 +27,7 @@ projected_years = [2050]
 
 # GEM output file
 gem_output_path = "gem_installed_capacities.csv"
-ods_output_file = "highres_technoeconomic_database_updated.ods"
+ods_output_file = "highres_technoeconomic_database_uk_updated.ods"
 
 
 ## Extra options
@@ -38,6 +42,23 @@ csv_tech_ec = True
 existing_pcap_r_path = "existing_pcap_r_{year}.csv"
 existing_pcap_z_path = "existing_pcap_z_{year}.csv"
 gen_lim_z_path = "gen_lim_z_{year}.csv"
+
+zone_equals_region = True
+
+focus_countries= {
+    "UK": 
+        [
+            "UK1",
+            "UK2",
+            "UK3",
+            "UK4",
+            "UK5",
+            "UK6",
+            "UK7",
+            "UK8",
+            "UK9"
+        ]
+    }
 
 
 workpath = cwd / pathlib.Path("results")
@@ -78,6 +99,8 @@ rule build_highres_input:
         ods_file = resources_path / ods_file,
     params:
         ods_output_file = workpath / ods_output_file,
+        zone_equals_region=zone_equals_region,
+        focus_countries=focus_countries,
     output:
         geodata_file = temp(workpath / "exist_pcap_geom_{year}.geojson"),
         existing_pcap_z_path = (
