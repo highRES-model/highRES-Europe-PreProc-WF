@@ -9,12 +9,15 @@ import pathlib
 
 # --- Main ---
 
+cwd = pathlib.Path().resolve()
+workpath = cwd / pathlib.Path("results")
+
 localrules:
     all,
 
 rule all:
     input:
-        expand(config["target"]),
+        expand(workpath / config["target"]),
 
 rule build_flexible_transmission:
     input:
@@ -32,7 +35,8 @@ rule build_flexible_transmission:
     params:
         transmission_alpha=config["parameters"]["transmission_alpha"]
     output:
-        transdd='results/trans.dd',
-        droppedLines='results/dropped_lines.csv'
+        transdd=workpath / 'trans.dd',
+        droppedLines=workpath / 'dropped_lines.csv',
+        trans_csv=workpath / 'trans.csv',
     notebook:
         'notebooks/build_flexible_transmission.ipynb'
